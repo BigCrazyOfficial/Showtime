@@ -19,6 +19,5 @@ public class ModEntities {
                     .dimensions(0.5f, 0.5f).build(SHOWTIME_BALL_KEY));
 
     public static void initialize() {
-        Showtime.LOGGER.info("yaaay");
     }
 }

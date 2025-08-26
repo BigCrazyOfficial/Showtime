@@ -32,7 +32,5 @@ public class Showtime implements ModInitializer {
 
         });
 
-        Showtime.LOGGER.info("yaaay");
-
     }
 }

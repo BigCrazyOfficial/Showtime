@@ -23,6 +23,5 @@ public class Sounds {
     public static final SoundEvent BALL_THROW = register("ball_throw");
     public static final SoundEvent STAFF_RECHARGE = register("staff_recharge");
     public static void initialize() {
-        Showtime.LOGGER.info("yaaay");
     }
 }

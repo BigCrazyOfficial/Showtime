@@ -9,7 +9,6 @@ import net.minecraft.util.Identifier;
 
 public class ComponentTypes {
     public static void initialize() {
-        Showtime.LOGGER.info("yaaay");
     }
     public static final ComponentType<Integer> BALL_CHARGES = Registry.register(
             Registries.DATA_COMPONENT_TYPE,

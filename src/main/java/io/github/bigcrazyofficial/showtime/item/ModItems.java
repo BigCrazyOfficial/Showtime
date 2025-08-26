@@ -54,6 +54,5 @@ public class ModItems {
 
 
     public static void initialize() {
-        Showtime.LOGGER.info("yaaay");
     }
 }
