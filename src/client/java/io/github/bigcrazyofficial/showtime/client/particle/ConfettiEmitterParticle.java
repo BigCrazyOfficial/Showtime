@@ -33,7 +33,7 @@ public class ConfettiEmitterParticle extends NoRenderParticle {
                     0, 0, 0);
 
         }
-        for(int i = 0; i < 64; ++i) {
+        for(int i = 0; i < 24; ++i) {
             this.world.addParticleClient(this.parameters,
                     this.x,
                     this.y,

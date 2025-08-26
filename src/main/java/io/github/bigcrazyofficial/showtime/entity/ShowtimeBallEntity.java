@@ -52,7 +52,7 @@ public class ShowtimeBallEntity extends AbstractWindChargeEntity {
 
     @Override
     protected void createExplosion(Vec3d pos) {
-        this.getWorld().createExplosion(this, null, EXPLOSION_BEHAVIOR, pos.getX(), pos.getY(), pos.getZ(), 1.6F, false, World.ExplosionSourceType.TRIGGER, UnjustifiablyObtuseParticleHelper.CONFETTI_EMITTER, ParticleTypes.FLASH, Sounds.BALL_DETONATE);
+        this.getWorld().createExplosion(this, null, EXPLOSION_BEHAVIOR, pos.getX(), pos.getY(), pos.getZ(), 1.6F, false, World.ExplosionSourceType.MOB, UnjustifiablyObtuseParticleHelper.CONFETTI_EMITTER, ParticleTypes.FLASH, Sounds.BALL_DETONATE);
         Showtime.LOGGER.info("BAAH!");
     }
 
@@ -79,6 +79,6 @@ public class ShowtimeBallEntity extends AbstractWindChargeEntity {
     }
 
     static {
-        EXPLOSION_BEHAVIOR = new AdvancedExplosionBehavior(true, false, Optional.of(1.4F), Registries.BLOCK.getOptional(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()));
+        EXPLOSION_BEHAVIOR = new AdvancedExplosionBehavior(false, false, Optional.of(1.4F), Registries.BLOCK.getOptional(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()));
     }
 }

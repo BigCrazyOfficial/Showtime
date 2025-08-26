@@ -34,7 +34,7 @@ public class ConfettiParticle extends SpriteBillboardParticle {
         this.blue = world.getRandom().nextFloat();
         this.green = world.getRandom().nextFloat();
         this.scale *= 0.55F + (world.getRandom().nextFloat() / 10);
-        this.maxAge = 1000 + (world.getRandom().nextBetween(0, 60) * 5);
+        this.maxAge = 400 + (world.getRandom().nextBetween(0, 60) * 5);
         this.gravityStrength = 0.1f + (world.getRandom().nextFloat() / 3);
         this.velocityMultiplier = 1.8f;
         this.setSprite(spriteProvider);
