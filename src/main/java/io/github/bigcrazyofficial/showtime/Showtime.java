@@ -26,9 +26,7 @@ public class Showtime implements ModInitializer {
         UnjustifiablyObtuseParticleHelper.initialize();
 
         Registry.register(Registries.ITEM_GROUP, ModItems.GROUP_KEY, ModItems.ITEM_GROUP);
-        ItemGroupEvents.modifyEntriesEvent(ModItems.GROUP_KEY).register(itemGroup -> {
-            itemGroup.add(ModItems.SHOWTIME_STAFF);
-        });
+        ItemGroupEvents.modifyEntriesEvent(ModItems.GROUP_KEY).register(itemGroup -> itemGroup.add(ModItems.SHOWSTOPPER));
 
         Showtime.LOGGER.info("yaaay");
 

@@ -1,6 +1,5 @@
 package io.github.bigcrazyofficial.showtime.entity;
 
-import io.github.bigcrazyofficial.showtime.Showtime;
 import io.github.bigcrazyofficial.showtime.util.Sounds;
 import io.github.bigcrazyofficial.showtime.util.UnjustifiablyObtuseParticleHelper;
 import it.unimi.dsi.fastutil.doubles.DoubleDoubleImmutablePair;
@@ -53,7 +52,6 @@ public class ShowtimeBallEntity extends AbstractWindChargeEntity {
     @Override
     protected void createExplosion(Vec3d pos) {
         this.getWorld().createExplosion(this, null, EXPLOSION_BEHAVIOR, pos.getX(), pos.getY(), pos.getZ(), 1.6F, false, World.ExplosionSourceType.TRIGGER, UnjustifiablyObtuseParticleHelper.CONFETTI_EMITTER, ParticleTypes.FLASH, Sounds.BALL_DETONATE);
-        Showtime.LOGGER.info("BAAH!");
     }
 
     @Override

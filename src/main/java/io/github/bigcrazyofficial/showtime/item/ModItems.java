@@ -27,7 +27,7 @@ public class ModItems {
         Registry.register(Registries.ITEM, itemKey, item);
         return item;
     }
-    public static final Item SHOWTIME_STAFF = register("showtime_staff", ShowtimeStaffItem::new,
+    public static final Item SHOWSTOPPER = register("showstopper", ShowstopperItem::new,
             new Item.Settings()
                     .component(DataComponentTypes.USE_COOLDOWN, new UseCooldownComponent(0.25f))
                     .component(ComponentTypes.BALL_CHARGES, 4)
@@ -40,7 +40,7 @@ public class ModItems {
 
     public static final RegistryKey<ItemGroup> GROUP_KEY = RegistryKey.of(Registries.ITEM_GROUP.getKey(), Identifier.of(Showtime.MOD_ID, "item_group"));
     public static final ItemGroup ITEM_GROUP = FabricItemGroup.builder()
-            .icon(() -> new ItemStack(ModItems.SHOWTIME_STAFF))
+            .icon(() -> new ItemStack(ModItems.SHOWSTOPPER))
             .displayName(Text.translatable("itemGroup.showtime"))
             .build();
 

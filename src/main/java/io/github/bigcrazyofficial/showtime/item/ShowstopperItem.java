@@ -17,8 +17,8 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class ShowtimeStaffItem extends Item {
-    public ShowtimeStaffItem(Settings settings) {
+public class ShowstopperItem extends Item {
+    public ShowstopperItem(Settings settings) {
         super(settings);
     }
 

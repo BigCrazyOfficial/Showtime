@@ -18,6 +18,5 @@ public class UnjustifiablyObtuseParticleHelper {
     }
 
     public static void initialize() {
-        Showtime.LOGGER.info("BAAH!");
     }
 }
