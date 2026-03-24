@@ -2,45 +2,45 @@ package io.github.bigcrazyofficial.showtime.client.entity;
 
 import io.github.bigcrazyofficial.showtime.Showtime;
 import io.github.bigcrazyofficial.showtime.entity.ShowtimeBallEntity;
-import net.minecraft.client.render.OverlayTexture;
-import net.minecraft.client.render.VertexConsumer;
-import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.client.render.entity.EntityRenderer;
-import net.minecraft.client.render.entity.EntityRendererFactory;
-import net.minecraft.client.render.entity.state.ProjectileEntityRenderState;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.ArrowRenderState;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import com.mojang.math.Axis;
 
 
-public class ShowtimeBallRenderer extends EntityRenderer<ShowtimeBallEntity, ProjectileEntityRenderState> {
-    private static final Identifier TEXTURE = Identifier.of(Showtime.MOD_ID,"textures/entity/showtime_ball.png");
+public class ShowtimeBallRenderer extends EntityRenderer<ShowtimeBallEntity, ArrowRenderState> {
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Showtime.MOD_ID,"textures/entity/showtime_ball.png");
     private final ShowtimeBallModel model;
 
-    public ShowtimeBallRenderer(EntityRendererFactory.Context context) {
+    public ShowtimeBallRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.model =  new ShowtimeBallModel(context.getPart(ShowtimeBallModel.BALL));
+        this.model =  new ShowtimeBallModel(context.bakeLayer(ShowtimeBallModel.BALL));
     }
 
     @Override
-    public void render(ProjectileEntityRenderState state,
-                       MatrixStack matrices,
-                       VertexConsumerProvider vertexConsumers,
+    public void render(ArrowRenderState state,
+                       PoseStack matrices,
+                       MultiBufferSource vertexConsumers,
                        int light) {
-        matrices.push();
-        VertexConsumer vertexConsumer = vertexConsumers.getBuffer(this.model.getLayer(TEXTURE));
+        matrices.pushPose();
+        VertexConsumer vertexConsumer = vertexConsumers.getBuffer(this.model.renderType(TEXTURE));
         matrices.translate(0f, 0.2f, 0f);
-        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(MathHelper.lerp(state.age, state.yaw, state.yaw + 8)));
-        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(MathHelper.lerp(state.age, state.pitch, state.pitch + 8)));
+        matrices.mulPose(Axis.YP.rotationDegrees(Mth.lerp(state.ageInTicks, state.yRot, state.yRot + 8)));
+        matrices.mulPose(Axis.XP.rotationDegrees(Mth.lerp(state.ageInTicks, state.xRot, state.xRot + 8)));
         matrices.scale(0.75f, 0.75f, 0.75f);
-        this.model.render(matrices, vertexConsumer, light, OverlayTexture.DEFAULT_UV);
-        matrices.pop();
+        this.model.renderToBuffer(matrices, vertexConsumer, light, OverlayTexture.NO_OVERLAY);
+        matrices.popPose();
         super.render(state, matrices, vertexConsumers, light);
     }
     @Override
-    public ProjectileEntityRenderState createRenderState() {
-        return new ProjectileEntityRenderState();
+    public ArrowRenderState createRenderState() {
+        return new ArrowRenderState();
     }
 
 }

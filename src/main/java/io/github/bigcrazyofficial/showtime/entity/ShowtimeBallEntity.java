@@ -3,36 +3,36 @@ package io.github.bigcrazyofficial.showtime.entity;
 import io.github.bigcrazyofficial.showtime.util.Sounds;
 import io.github.bigcrazyofficial.showtime.util.UnjustifiablyObtuseParticleHelper;
 import it.unimi.dsi.fastutil.doubles.DoubleDoubleImmutablePair;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.ProjectileDeflection;
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.AbstractWindChargeEntity;
-import net.minecraft.entity.projectile.ProjectileUtil;
-import net.minecraft.particle.ParticleEffect;
-import net.minecraft.particle.ParticleTypes;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.tag.BlockTags;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
-import net.minecraft.world.explosion.AdvancedExplosionBehavior;
-import net.minecraft.world.explosion.ExplosionBehavior;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.ProjectileDeflection;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.windcharge.AbstractWindCharge;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.SimpleExplosionDamageCalculator;
+import net.minecraft.world.level.ExplosionDamageCalculator;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.function.Function;
 
-public class ShowtimeBallEntity extends AbstractWindChargeEntity {
-    private static final ExplosionBehavior EXPLOSION_BEHAVIOR;
+public class ShowtimeBallEntity extends AbstractWindCharge {
+    private static final ExplosionDamageCalculator EXPLOSION_BEHAVIOR;
     private int deflectCooldown = 5;
 
-    public ShowtimeBallEntity(EntityType<? extends AbstractWindChargeEntity> entityType, World world) {
+    public ShowtimeBallEntity(EntityType<? extends AbstractWindCharge> entityType, Level world) {
         super(entityType, world);
     }
 
-    public ShowtimeBallEntity(World world, PlayerEntity player, double x, double y, double z) {
+    public ShowtimeBallEntity(Level world, Player player, double x, double y, double z) {
         super(ModEntities.SHOWTIME_BALL, world, player, x, y, z);
     }
 
@@ -40,8 +40,8 @@ public class ShowtimeBallEntity extends AbstractWindChargeEntity {
     public void tick() {
         super.tick();
         this.applyGravity();
-        if (!this.getWorld().isClient){
-            ProjectileUtil.setRotationFromVelocity(this, 0.2F);
+        if (!this.level().isClientSide){
+            ProjectileUtil.rotateTowardsMovement(this, 0.2F);
         }
         if (this.deflectCooldown > 0) {
             --this.deflectCooldown;
@@ -50,8 +50,8 @@ public class ShowtimeBallEntity extends AbstractWindChargeEntity {
 
 
     @Override
-    protected void createExplosion(Vec3d pos) {
-        this.getWorld().createExplosion(this, null, EXPLOSION_BEHAVIOR, pos.getX(), pos.getY(), pos.getZ(), 1.6F, false, World.ExplosionSourceType.TRIGGER, UnjustifiablyObtuseParticleHelper.CONFETTI_EMITTER, ParticleTypes.FLASH, Sounds.BALL_DETONATE);
+    protected void explode(Vec3 pos) {
+        this.level().explode(this, null, EXPLOSION_BEHAVIOR, pos.x(), pos.y(), pos.z(), 1.6F, false, Level.ExplosionInteraction.TRIGGER, UnjustifiablyObtuseParticleHelper.CONFETTI_EMITTER, ParticleTypes.FLASH, Sounds.BALL_DETONATE);
     }
 
     @Override
@@ -61,22 +61,22 @@ public class ShowtimeBallEntity extends AbstractWindChargeEntity {
 
 
 
-    protected double getGravity() { return 0.055; }
+    protected double getDefaultGravity() { return 0.055; }
 
     @Override
-    public DoubleDoubleImmutablePair getKnockback(LivingEntity target, DamageSource source) {
-        double d = this.getVelocity().x * 2;
-        double e = this.getVelocity().z * 2;
+    public DoubleDoubleImmutablePair calculateHorizontalHurtKnockbackDirection(LivingEntity target, DamageSource source) {
+        double d = this.getDeltaMovement().x * 2;
+        double e = this.getDeltaMovement().z * 2;
         return DoubleDoubleImmutablePair.of(d, e);
     }
 
     @Nullable
     @Override
-    protected ParticleEffect getParticleType() {
+    protected ParticleOptions getTrailParticle() {
         return UnjustifiablyObtuseParticleHelper.CONFETTI;
     }
 
     static {
-        EXPLOSION_BEHAVIOR = new AdvancedExplosionBehavior(true, false, Optional.of(1.4F), Registries.BLOCK.getOptional(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()));
+        EXPLOSION_BEHAVIOR = new SimpleExplosionDamageCalculator(true, false, Optional.of(1.4F), BuiltInRegistries.BLOCK.get(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS).map(Function.identity()));
     }
 }

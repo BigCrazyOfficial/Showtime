@@ -2,10 +2,10 @@ package io.github.bigcrazyofficial.showtime.util;
 
 import io.github.bigcrazyofficial.showtime.Showtime;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
-import net.minecraft.particle.SimpleParticleType;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceLocation;
 
 public class UnjustifiablyObtuseParticleHelper {
     public static final SimpleParticleType CONFETTI =
@@ -14,7 +14,7 @@ public class UnjustifiablyObtuseParticleHelper {
             registerParticle("confetti_emitter", FabricParticleTypes.simple());
 
     private static SimpleParticleType registerParticle(String name, SimpleParticleType particleType) {
-        return Registry.register(Registries.PARTICLE_TYPE, Identifier.of(Showtime.MOD_ID, name), particleType);
+        return Registry.register(BuiltInRegistries.PARTICLE_TYPE, ResourceLocation.fromNamespaceAndPath(Showtime.MOD_ID, name), particleType);
     }
 
     public static void initialize() {

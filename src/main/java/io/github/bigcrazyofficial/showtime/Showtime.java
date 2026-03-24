@@ -7,8 +7,8 @@ import io.github.bigcrazyofficial.showtime.util.Sounds;
 import io.github.bigcrazyofficial.showtime.util.UnjustifiablyObtuseParticleHelper;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,8 +25,8 @@ public class Showtime implements ModInitializer {
         Sounds.initialize();
         UnjustifiablyObtuseParticleHelper.initialize();
 
-        Registry.register(Registries.ITEM_GROUP, ModItems.GROUP_KEY, ModItems.ITEM_GROUP);
-        ItemGroupEvents.modifyEntriesEvent(ModItems.GROUP_KEY).register(itemGroup -> itemGroup.add(ModItems.SHOWSTOPPER));
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ModItems.GROUP_KEY, ModItems.ITEM_GROUP);
+        ItemGroupEvents.modifyEntriesEvent(ModItems.GROUP_KEY).register(itemGroup -> itemGroup.accept(ModItems.SHOWSTOPPER));
 
         Showtime.LOGGER.info("yaaay");
 

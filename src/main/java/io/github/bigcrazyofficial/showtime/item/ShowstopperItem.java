@@ -3,32 +3,33 @@ package io.github.bigcrazyofficial.showtime.item;
 import io.github.bigcrazyofficial.showtime.entity.ShowtimeBallEntity;
 import io.github.bigcrazyofficial.showtime.item.component.ComponentTypes;
 import io.github.bigcrazyofficial.showtime.util.Sounds;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.stat.Stats;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.world.World;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Item.Properties;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 public class ShowstopperItem extends Item {
-    public ShowstopperItem(Settings settings) {
+    public ShowstopperItem(Properties settings) {
         super(settings);
     }
 
     @Override
-    public boolean allowComponentsUpdateAnimation(PlayerEntity player, Hand hand, ItemStack oldStack, ItemStack newStack) {
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
         return false;
     }
 
     @Override
-    public boolean isItemBarVisible(ItemStack stack) {
+    public boolean isBarVisible(ItemStack stack) {
         return stack.get(ComponentTypes.BALL_CHARGES) < 4;
     }
 
@@ -40,46 +41,46 @@ public class ShowstopperItem extends Item {
         stack.set(ComponentTypes.RECHARGE_TIMER, i);
     }
     @Override
-    public int getItemBarColor(ItemStack stack) {
-        return MathHelper.hsvToRgb(1.0f, 0.5f, 1.0f);
+    public int getBarColor(ItemStack stack) {
+        return Mth.hsvToRgb(1.0f, 0.5f, 1.0f);
     }
 
     @Override
-    public int getItemBarStep(ItemStack stack) {
+    public int getBarWidth(ItemStack stack) {
         float i = (float)stack.get(ComponentTypes.BALL_CHARGES);
-        return MathHelper.clamp(Math.round(i * 13.0f / 4f), 0, 13);
+        return Mth.clamp(Math.round(i * 13.0f / 4f), 0, 13);
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, ServerWorld world, Entity entity, @Nullable EquipmentSlot slot){
+    public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, @Nullable EquipmentSlot slot){
         int charges = stack.get(ComponentTypes.BALL_CHARGES);
         if(charges <= 3){
            this.setRechargeTimer(stack, this.getRechargeTimer(stack) - 1);
             if(this.getRechargeTimer(stack) <= 0){
                 this.setRechargeTimer(stack, 20);
                 stack.set(ComponentTypes.BALL_CHARGES, charges + 1);
-                world.playSound(null, entity.getBlockPos(), Sounds.STAFF_RECHARGE, SoundCategory.PLAYERS, 1, 1);
+                world.playSound(null, entity.blockPosition(), Sounds.STAFF_RECHARGE, SoundSource.PLAYERS, 1, 1);
             }
         }
     }
     @Override
-    public ActionResult use(World world, PlayerEntity user, Hand hand) {
-        ItemStack stack = user.getStackInHand(hand);
+    public InteractionResult use(Level world, Player user, InteractionHand hand) {
+        ItemStack stack = user.getItemInHand(hand);
         int charges = stack.get(ComponentTypes.BALL_CHARGES);
         if (charges > 0) {
-            if (world instanceof ServerWorld serverWorld) {
+            if (world instanceof ServerLevel serverWorld) {
                 ShowtimeBallEntity ball = new ShowtimeBallEntity(serverWorld, user, user.getX(), user.getEyeY(), user.getZ());
-                ball.setVelocity(user, user.getPitch(), user.getYaw(), 0.0f, 1.05f, 0f);
-                world.spawnEntity(ball);
+                ball.shootFromRotation(user, user.getXRot(), user.getYRot(), 0.0f, 1.05f, 0f);
+                world.addFreshEntity(ball);
             }
-            world.playSound(null, user.getBlockPos(), Sounds.BALL_THROW, SoundCategory.PLAYERS, 1, 1);
-            if(!user.isInCreativeMode()) {
+            world.playSound(null, user.blockPosition(), Sounds.BALL_THROW, SoundSource.PLAYERS, 1, 1);
+            if(!user.hasInfiniteMaterials()) {
                 stack.set(ComponentTypes.BALL_CHARGES, charges - 1);
             }
             this.setRechargeTimer(stack, 30);
-            user.incrementStat(Stats.USED.getOrCreateStat(this));
-            return ActionResult.SUCCESS;
+            user.awardStat(Stats.ITEM_USED.get(this));
+            return InteractionResult.SUCCESS;
         }
-        return ActionResult.FAIL;
+        return InteractionResult.FAIL;
     }
 }

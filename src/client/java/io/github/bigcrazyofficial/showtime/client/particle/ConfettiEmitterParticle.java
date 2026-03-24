@@ -4,17 +4,19 @@ import io.github.bigcrazyofficial.showtime.util.UnjustifiablyObtuseParticleHelpe
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.particle.*;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.particle.ParticleEffect;
-import net.minecraft.particle.ParticleTypes;
-import net.minecraft.particle.SimpleParticleType;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
 
 public class ConfettiEmitterParticle extends NoRenderParticle {
     private int emitterAge;
     private final int maxEmitterAge;
-    private final ParticleEffect parameters;
+    private final ParticleOptions parameters;
 
-    private ConfettiEmitterParticle(ClientWorld world, double x, double y, double z) {
+    private ConfettiEmitterParticle(ClientLevel world, double x, double y, double z) {
         super(world, x, y, z);
         this.x = x;
         this.y = y;
@@ -26,7 +28,7 @@ public class ConfettiEmitterParticle extends NoRenderParticle {
 
     public void tick() {
         if(this.emitterAge == 0){
-            this.world.addParticleClient(ParticleTypes.FLASH,
+            this.level.addParticle(ParticleTypes.FLASH,
                     this.x,
                     this.y,
                     this.z,
@@ -34,7 +36,7 @@ public class ConfettiEmitterParticle extends NoRenderParticle {
 
         }
         for(int i = 0; i < 64; ++i) {
-            this.world.addParticleClient(this.parameters,
+            this.level.addParticle(this.parameters,
                     this.x,
                     this.y,
                     this.z,
@@ -45,19 +47,19 @@ public class ConfettiEmitterParticle extends NoRenderParticle {
 
         ++this.emitterAge;
         if (this.emitterAge >= this.maxEmitterAge) {
-            this.markDead();
+            this.remove();
         }
 
     }
 
     @Environment(EnvType.CLIENT)
-    public static class Factory implements ParticleFactory<SimpleParticleType> {
+    public static class Factory implements ParticleProvider<SimpleParticleType> {
         //apparently, despite the particle not rendering, we still have to give it a SpriteProvider or it won't register
-        private final SpriteProvider spriteProvider;
-        public Factory(SpriteProvider spriteProvider){
+        private final SpriteSet spriteProvider;
+        public Factory(SpriteSet spriteProvider){
             this.spriteProvider = spriteProvider;
         }
-        public Particle createParticle(SimpleParticleType parameters, ClientWorld world, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
+        public Particle createParticle(SimpleParticleType parameters, ClientLevel world, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
             return new ConfettiEmitterParticle(world, x, y, z);
         }
     }

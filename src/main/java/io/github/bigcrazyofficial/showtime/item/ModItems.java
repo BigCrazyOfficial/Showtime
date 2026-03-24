@@ -3,45 +3,45 @@ package io.github.bigcrazyofficial.showtime.item;
 import io.github.bigcrazyofficial.showtime.Showtime;
 import io.github.bigcrazyofficial.showtime.item.component.ComponentTypes;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.UseCooldownComponent;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.ToolMaterial;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.Rarity;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.UseCooldown;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.util.Unit;
 
 import java.util.function.Function;
 
 public class ModItems {
-    public static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
-        RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(Showtime.MOD_ID, name));
-        Item item = itemFactory.apply(settings.registryKey(itemKey));
-        Registry.register(Registries.ITEM, itemKey, item);
+    public static Item register(String name, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(Showtime.MOD_ID, name));
+        Item item = itemFactory.apply(settings.setId(itemKey));
+        Registry.register(BuiltInRegistries.ITEM, itemKey, item);
         return item;
     }
     public static final Item SHOWSTOPPER = register("showstopper", ShowstopperItem::new,
-            new Item.Settings()
-                    .component(DataComponentTypes.USE_COOLDOWN, new UseCooldownComponent(0.25f))
+            new Item.Properties()
+                    .component(DataComponents.USE_COOLDOWN, new UseCooldown(0.25f))
                     .component(ComponentTypes.BALL_CHARGES, 4)
                     .component(ComponentTypes.RECHARGE_TIMER, 0)
-                    .component(DataComponentTypes.UNBREAKABLE, Unit.INSTANCE)
+                    .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
                     .rarity(Rarity.EPIC)
                     .sword(ToolMaterial.GOLD, 0.0f, -2.4f));
 
 
 
-    public static final RegistryKey<ItemGroup> GROUP_KEY = RegistryKey.of(Registries.ITEM_GROUP.getKey(), Identifier.of(Showtime.MOD_ID, "item_group"));
-    public static final ItemGroup ITEM_GROUP = FabricItemGroup.builder()
+    public static final ResourceKey<CreativeModeTab> GROUP_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), ResourceLocation.fromNamespaceAndPath(Showtime.MOD_ID, "item_group"));
+    public static final CreativeModeTab ITEM_GROUP = FabricItemGroup.builder()
             .icon(() -> new ItemStack(ModItems.SHOWSTOPPER))
-            .displayName(Text.translatable("itemGroup.showtime"))
+            .title(Component.translatable("itemGroup.showtime"))
             .build();
 
 
