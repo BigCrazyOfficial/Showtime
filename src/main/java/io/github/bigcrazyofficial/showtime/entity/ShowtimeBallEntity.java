@@ -1,18 +1,14 @@
 package io.github.bigcrazyofficial.showtime.entity;
 
-import io.github.bigcrazyofficial.showtime.util.Sounds;
 import io.github.bigcrazyofficial.showtime.util.UnjustifiablyObtuseParticleHelper;
 import it.unimi.dsi.fastutil.doubles.DoubleDoubleImmutablePair;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.windcharge.AbstractWindCharge;
+import net.minecraft.world.entity.projectile.hurtingprojectile.windcharge.AbstractWindCharge;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.phys.Vec3;
@@ -40,7 +36,7 @@ public class ShowtimeBallEntity extends AbstractWindCharge {
     public void tick() {
         super.tick();
         this.applyGravity();
-        if (!this.level().isClientSide){
+        if (!this.level().isClientSide()){
             ProjectileUtil.rotateTowardsMovement(this, 0.2F);
         }
         if (this.deflectCooldown > 0) {
@@ -51,13 +47,13 @@ public class ShowtimeBallEntity extends AbstractWindCharge {
 
     @Override
     protected void explode(Vec3 pos) {
-        this.level().explode(this, null, EXPLOSION_BEHAVIOR, pos.x(), pos.y(), pos.z(), 1.6F, false, Level.ExplosionInteraction.TRIGGER, UnjustifiablyObtuseParticleHelper.CONFETTI_EMITTER, ParticleTypes.FLASH, Sounds.BALL_DETONATE);
+        this.level().explode(this, null, EXPLOSION_BEHAVIOR, pos.x(), pos.y(), pos.z(), 1.6F, false, Level.ExplosionInteraction.TRIGGER);
     }
 
-    @Override
+   /* @Override
     public boolean deflect(ProjectileDeflection deflection, @Nullable Entity deflector, @Nullable Entity owner, boolean fromAttack) {
         return this.deflectCooldown <= 0 && super.deflect(deflection, deflector, owner, fromAttack);
-    }
+    }*/
 
 
 

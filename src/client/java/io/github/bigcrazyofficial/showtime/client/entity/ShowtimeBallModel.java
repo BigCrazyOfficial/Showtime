@@ -16,10 +16,11 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.Identifier;
 
 public class ShowtimeBallModel extends EntityModel<EntityRenderState> {
-	public static final ModelLayerLocation BALL = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Showtime.MOD_ID, "ball"), "main");
+	public static final ModelLayerLocation BALL = new ModelLayerLocation(Identifier.fromNamespaceAndPath(Showtime.MOD_ID, "ball"), "main");
 	private final ModelPart bb_main;
 	public ShowtimeBallModel(ModelPart root) {
 		super(root.getChild("bb_main"));

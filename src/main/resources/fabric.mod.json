@@ -20,16 +20,9 @@
       "io.github.bigcrazyofficial.showtime.Showtime"
     ]
   },
-  "mixins": [
-    "showtime.mixins.json",
-    {
-      "config": "showtime.client.mixins.json",
-      "environment": "client"
-    }
-  ],
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "fabric": "*",
+    "fabric-api": "*",
     "minecraft": "${minecraft_version}"
   }
 }

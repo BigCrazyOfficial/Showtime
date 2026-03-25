@@ -7,9 +7,11 @@ import net.minecraft.client.particle.*;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 
 public class ConfettiEmitterParticle extends NoRenderParticle {
     private int emitterAge;
@@ -28,7 +30,7 @@ public class ConfettiEmitterParticle extends NoRenderParticle {
 
     public void tick() {
         if(this.emitterAge == 0){
-            this.level.addParticle(ParticleTypes.FLASH,
+            this.level.addParticle(ColorParticleOption.create(ParticleTypes.FLASH, 0xffffff),
                     this.x,
                     this.y,
                     this.z,
@@ -59,7 +61,7 @@ public class ConfettiEmitterParticle extends NoRenderParticle {
         public Factory(SpriteSet spriteProvider){
             this.spriteProvider = spriteProvider;
         }
-        public Particle createParticle(SimpleParticleType parameters, ClientLevel world, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
+        public Particle createParticle(SimpleParticleType parameters, ClientLevel world, double x, double y, double z, double velocityX, double velocityY, double velocityZ, RandomSource random) {
             return new ConfettiEmitterParticle(world, x, y, z);
         }
     }
